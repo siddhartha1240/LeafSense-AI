@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://leafsense-ai-1240.streamlit.app/"><img alt="Open the live demo" src="https://img.shields.io/badge/Open%20the%20live%20demo-C6F779?style=for-the-badge&amp;logo=streamlit&amp;logoColor=0A382E"></a>
+  <a href="https://leafsense-ai-1240.streamlit.app/"><img alt="Live Demo - Open App" src="https://img.shields.io/badge/Live%20Demo-Open%20App-087756?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white&amp;labelColor=FF4B4B"></a>
   <a href="plant_disease_detection.ipynb"><img alt="Open the notebook" src="https://img.shields.io/badge/Open%20the%20notebook-103F32?style=for-the-badge&amp;logo=jupyter&amp;logoColor=C6F779"></a>
 </p>
 
@@ -308,7 +308,7 @@ On Linux, replace the executable with `.venv/bin/python`. The tests cover the no
 
 <h2 align="center">Live deployment</h2>
 
-**[Open LeafSense AI on Streamlit Community Cloud](https://leafsense-ai-1240.streamlit.app/)** · [Run locally](#installation-and-usage)
+**Live Demo** [https://leafsense-ai-1240.streamlit.app/](https://leafsense-ai-1240.streamlit.app/) · [Run locally](#installation-and-usage)
 
 Choose **Scan Your Plant** to try a photo in your browser. If the app is asleep, wake it and allow time for startup. The first scan loads the model.
 
