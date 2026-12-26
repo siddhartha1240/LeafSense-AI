@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Preserve the exact bytes of the model and original project artifacts.
+/deployment_model.keras binary
+/class_names.json -text
+/plant_disease_detection.ipynb -text
