@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#installation-and-usage"><img alt="Run the demo locally" src="https://img.shields.io/badge/Run%20the%20demo%20locally-C6F779?style=for-the-badge&amp;logo=streamlit&amp;logoColor=0A382E"></a>
+  <a href="https://leafsense-ai-1240.streamlit.app/"><img alt="Open the live demo" src="https://img.shields.io/badge/Open%20the%20live%20demo-C6F779?style=for-the-badge&amp;logo=streamlit&amp;logoColor=0A382E"></a>
   <a href="plant_disease_detection.ipynb"><img alt="Open the notebook" src="https://img.shields.io/badge/Open%20the%20notebook-103F32?style=for-the-badge&amp;logo=jupyter&amp;logoColor=C6F779"></a>
 </p>
 
@@ -15,7 +15,7 @@
   <a href="#model-performance"><img alt="PlantVillage test accuracy 93.07%" src="https://img.shields.io/badge/PlantVillage%20test-93.07%25-087756?style=for-the-badge&amp;labelColor=103F32"></a>
   <a href="#supported-plants-and-diseases"><img alt="3 supported crops" src="https://img.shields.io/badge/Crops-3-087756?style=for-the-badge&amp;labelColor=103F32"></a>
   <a href="#supported-plants-and-diseases"><img alt="15 classes" src="https://img.shields.io/badge/Classes-15-087756?style=for-the-badge&amp;labelColor=103F32"></a>
-  <a href="#live-deployment"><img alt="Deployment status - local demo" src="https://img.shields.io/badge/Deployment-Local%20demo-146A62?style=for-the-badge&amp;labelColor=103F32"></a>
+  <a href="https://leafsense-ai-1240.streamlit.app/"><img alt="Live on Streamlit Community Cloud" src="https://img.shields.io/badge/Streamlit%20Cloud-Live-087756?style=for-the-badge&amp;labelColor=103F32"></a>
 </p>
 
 <h2 align="center">Project overview</h2>
@@ -308,7 +308,11 @@ On Linux, replace the executable with `.venv/bin/python`. The tests cover the no
 
 <h2 align="center">Live deployment</h2>
 
-**Local demo available.** A public Streamlit URL has not been verified. Use the [local setup](#installation-and-usage) to try the app.
+**[Open LeafSense AI on Streamlit Community Cloud](https://leafsense-ai-1240.streamlit.app/)** · [Run locally](#installation-and-usage)
+
+Choose **Scan Your Plant** to try a photo in your browser. If the app is asleep, wake it and allow time for startup. The first scan loads the model.
+
+The live app runs `app.py` from `main` with Python 3.13. On x86-64 Linux, the app uses the CPU build of TensorFlow 2.22.0. Other platforms use the standard TensorFlow package.
 
 To deploy your own copy on [Streamlit Community Cloud](https://share.streamlit.io/), select **Create app** and choose the GitHub repository you have access to. Set the branch to `main`, the entry point to `app.py` and Python to **3.13** in Advanced settings. Select **Deploy** and check the first scan after startup. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
