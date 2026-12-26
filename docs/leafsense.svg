@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 408" width="1320" height="408" role="img" aria-labelledby="title desc">
+  <title id="title">LeafSense AI</title>
+  <desc id="desc">Intelligent Plant Health Detection. An emerald leaf is illuminated by a scan line.</desc>
+  <defs>
+    <linearGradient id="forest" x2="1" y2=".25">
+      <stop stop-color="#062e27"/><stop offset=".54" stop-color="#0a4033"/><stop offset="1" stop-color="#062c26"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#62c66a" stop-opacity=".45"/><stop offset="1" stop-color="#148759" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blade" x1=".15" y1="1" x2=".48" y2="0">
+      <stop stop-color="#14824c"/><stop offset=".45" stop-color="#70bd42"/><stop offset="1" stop-color="#e3fd88"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#508d27"/><stop offset="1" stop-color="#004d3a"/>
+    </linearGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#b9ff65" stop-opacity="0"/><stop offset="1" stop-color="#b9ff65" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#caff73" stop-opacity="0"/><stop offset=".22" stop-color="#cdff7e"/>
+      <stop offset=".53" stop-color="#fcfff3"/><stop offset=".78" stop-color="#cdff7e"/><stop offset="1" stop-color="#caff73" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#baf8a5" opacity=".26"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+    <clipPath id="panel"><rect width="1320" height="408" rx="32"/></clipPath>
+    <clipPath id="leaf"><path d="M0 -178C-49 -123 -178 46 0 150C141 79 97 -70 0 -178Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1320" height="408" fill="url(#forest)"/>
+    <ellipse cx="1020" cy="180" rx="371" ry="331" fill="url(#halo)"/>
+    <path d="M682 0H1320V408H682Z" fill="url(#grid)" opacity=".8"/>
+    <g fill="none" stroke="#bdf5ab" stroke-opacity=".18">
+      <circle cx="1007" cy="204" r="277"/>
+      <circle cx="1007" cy="204" r="212"/>
+      <circle cx="1007" cy="204" r="158" stroke-dasharray="3 6"/>
+      <path d="M1007 0V408M710 204H1320"/>
+    </g>
+    <g transform="translate(1007 204) rotate(33)">
+      <g clip-path="url(#leaf)">
+        <rect x="-112" y="-178" width="224" height="333" fill="url(#blade)"/>
+        <rect y="-178" width="112" height="333" fill="url(#shade)" opacity=".8"/>
+        <g stroke="#ecffb4" fill="none">
+        <path d="M0 150 q-72 -37 -123 -133 M0 150 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 142 q-72 -37 -123 -133 M0 142 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 134 q-72 -37 -123 -133 M0 134 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 126 q-72 -37 -123 -133 M0 126 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 118 q-72 -37 -123 -133 M0 118 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 110 q-72 -37 -123 -133 M0 110 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 102 q-72 -37 -123 -133 M0 102 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 94 q-72 -37 -123 -133 M0 94 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 86 q-72 -37 -123 -133 M0 86 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 78 q-72 -37 -123 -133 M0 78 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 70 q-72 -37 -123 -133 M0 70 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 62 q-72 -37 -123 -133 M0 62 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 54 q-72 -37 -123 -133 M0 54 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 46 q-72 -37 -123 -133 M0 46 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 38 q-72 -37 -123 -133 M0 38 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 30 q-72 -37 -123 -133 M0 30 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 22 q-72 -37 -123 -133 M0 22 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 14 q-72 -37 -123 -133 M0 14 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 6 q-72 -37 -123 -133 M0 6 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -2 q-72 -37 -123 -133 M0 -2 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -10 q-72 -37 -123 -133 M0 -10 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 -18 q-72 -37 -123 -133 M0 -18 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -26 q-72 -37 -123 -133 M0 -26 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -34 q-72 -37 -123 -133 M0 -34 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -42 q-72 -37 -123 -133 M0 -42 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 -50 q-72 -37 -123 -133 M0 -50 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -58 q-72 -37 -123 -133 M0 -58 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -66 q-72 -37 -123 -133 M0 -66 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -74 q-72 -37 -123 -133 M0 -74 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 -82 q-72 -37 -123 -133 M0 -82 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -90 q-72 -37 -123 -133 M0 -90 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -98 q-72 -37 -123 -133 M0 -98 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -106 q-72 -37 -123 -133 M0 -106 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        <path d="M0 -114 q-72 -37 -123 -133 M0 -114 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -122 q-72 -37 -123 -133 M0 -122 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -130 q-72 -37 -123 -133 M0 -130 q72 -37 123 -133" opacity=".22" stroke-width="1"/>
+        <path d="M0 -138 q-72 -37 -123 -133 M0 -138 q72 -37 123 -133" opacity=".62" stroke-width="1.5"/>
+        </g>
+      </g>
+      <path d="M0 -178L3 145Q3 184 -11 213L-18 211Q-4 181 -4 145Z" fill="#dafb85"/>
+    </g>
+    <path d="M840 102V60H882 M1132 60H1174V102 M840 306V348H882 M1132 348H1174V306" fill="none" stroke="#d9fcb8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M840 164H1174V255H840Z" fill="url(#wash)"/>
+    <path d="M776 255H1238" stroke="url(#beam)" stroke-width="5" filter="url(#soft)"/>
+    <path d="M776 255H1238" stroke="url(#beam)" stroke-width="2.5"/>
+    <g fill="#f4ffd4" stroke="#f4ffd4">
+      <circle cx="976" cy="186" r="5"/>
+      <circle cx="976" cy="186" r="14" fill="none" stroke-width="1.5"/>
+      <path d="M986 176L1045 117H1208" fill="none" stroke-width="1.5"/>
+      <circle cx="1208" cy="117" r="4"/>
+    </g>
+    <g transform="translate(76 62)">
+      <rect width="50" height="50" rx="16" fill="#c6f779"/>
+      <path transform="scale(1.136)" d="M11 31Q5 10 34 9Q35 35 15 33L29 15Z" fill="#0a3b2f"/>
+    </g>
+    <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+      <text x="145" y="95" font-size="19" font-weight="600" letter-spacing="4.5" fill="#d9f4d9">PLANT HEALTH  /  VISION AI</text>
+      <text x="69" y="222" font-size="112" font-weight="700" letter-spacing="-5" fill="#fbfcf4">LeafSense<tspan fill="#c6f779"> AI</tspan></text>
+      <text x="76" y="283" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="40" fill="#e9f7dc">Intelligent Plant Health Detection</text>
+      <path d="M78 340H124" stroke="#bcf877" stroke-width="3"/>
+      <text x="142" y="348" font-size="23" letter-spacing=".7" fill="#c1e8ce">Tomato  &#160; / &#160; Potato  &#160; / &#160; Bell pepper</text>
+    </g>
+  </g>
+</svg>

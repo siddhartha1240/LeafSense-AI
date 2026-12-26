@@ -1,59 +1,161 @@
-# LeafSense AI
+<h1 align="center">
+  <img src="docs/leafsense.svg" width="100%" alt="LeafSense AI — Intelligent Plant Health Detection">
+</h1>
 
-**Intelligent Plant Health Detection** · Built by [P Siddhartha](https://github.com/siddhartha1240)
+<p align="center">
+  <strong>Photograph a leaf, compare possible causes of damage and see what influenced the prediction.</strong>
+</p>
 
-LeafSense AI analyzes a leaf photograph with a trained ResNet50 model. It ranks 15 crop and condition pairs across tomato, potato and bell pepper. An interactive Grad-CAM overlay lets you inspect which parts of the image influenced the result.
+<p align="center">
+  <a href="#installation-and-usage"><img alt="Run the demo locally" src="https://img.shields.io/badge/Run%20the%20demo%20locally-C6F779?style=for-the-badge&amp;logo=streamlit&amp;logoColor=0A382E"></a>
+  <a href="plant_disease_detection.ipynb"><img alt="Open the notebook" src="https://img.shields.io/badge/Open%20the%20notebook-103F32?style=for-the-badge&amp;logo=jupyter&amp;logoColor=C6F779"></a>
+</p>
 
-[Run locally](#run-locally) · [Evaluation](#evaluation) · [Field limitations](#field-limitations) · [Technical audit](audit/TECHNICAL_REPORT.md) · [Deploy](#deploy-to-streamlit-community-cloud)
+<p align="center">
+  <a href="#model-performance"><img alt="PlantVillage test accuracy 93.07%" src="https://img.shields.io/badge/PlantVillage%20test-93.07%25-087756?style=for-the-badge&amp;labelColor=103F32"></a>
+  <a href="#supported-plants-and-diseases"><img alt="3 supported crops" src="https://img.shields.io/badge/Crops-3-087756?style=for-the-badge&amp;labelColor=103F32"></a>
+  <a href="#supported-plants-and-diseases"><img alt="15 classes" src="https://img.shields.io/badge/Classes-15-087756?style=for-the-badge&amp;labelColor=103F32"></a>
+  <a href="#live-deployment"><img alt="Deployment status - local demo" src="https://img.shields.io/badge/Deployment-Local%20demo-146A62?style=for-the-badge&amp;labelColor=103F32"></a>
+</p>
 
-![LeafSense AI homepage with its leaf scanner and PlantVillage evaluation summary](docs/home.png)
+<h2 align="center">Project overview</h2>
 
-## Explore the app
+Brown spots can look similar on very different plants. LeafSense AI helps gardeners and growers compare a photograph with **15 possible matches** across **tomato, potato and bell pepper**. Each match pairs a crop with a disease, pest or healthy appearance.
 
-| Page | What you can do |
+Students and developers can follow a prediction from the photo to the model's scores, inspect a heatmap and check the experiments behind the app. The model can get the crop wrong in real gardens, so use the result as a starting point for a closer look.
+
+<p align="center"><strong>Contents</strong></p>
+<p align="center">
+  <a href="#project-overview">Overview</a> ·
+  <a href="#website-preview">Screenshots</a> ·
+  <a href="#key-features">Features</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#supported-plants-and-diseases">Crops</a><br>
+  <a href="#dataset-and-preprocessing">Dataset</a> ·
+  <a href="#deep-learning-models">Models</a> ·
+  <a href="#model-performance">Results</a> ·
+  <a href="#explainable-ai">Grad-CAM</a> ·
+  <a href="#technology-stack">Tech stack</a><br>
+  <a href="#project-structure">Files</a> ·
+  <a href="#installation-and-usage">Installation</a> ·
+  <a href="#live-deployment">Deployment</a> ·
+  <a href="#limitations-and-future-improvements">Limitations</a> ·
+  <a href="#developer">Developer</a>
+</p>
+
+<p align="center"><img src="docs/divider.svg" alt="" width="90%"></p>
+
+<h2 align="center">Website preview</h2>
+
+These screenshots come from the running Streamlit app. The result and heatmap show **one Auto Detect scan** of a bell pepper leaf from the notebook. Its score describes that single prediction. Select any image to enlarge it.
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Homepage</strong><br><br>
+      <a href="docs/home.png"><img width="100%" src="docs/home.png" alt="LeafSense home page with the animated leaf scanner and PlantVillage results"></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Scan workspace</strong><br><br>
+      <a href="docs/scan.png"><img width="100%" src="docs/scan.png" alt="Scan page with Auto Detect selected and upload and camera controls"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Prediction results</strong><br><br>
+      <a href="docs/prediction.png"><img width="100%" src="docs/prediction.png" alt="The top match is bell pepper bacterial spot, with a confidence gauge and two alternatives"></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Grad-CAM</strong><br><br>
+      <a href="docs/grad-cam.png"><img width="100%" src="docs/grad-cam.png" alt="Original bell pepper leaf, heatmap and adjustable overlay from the same scan"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>Disease library</strong><br><br>
+      <a href="docs/library.png"><img width="100%" src="docs/library.png" alt="Library filters and example cards for bell pepper and potato leaves"></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>Analytics dashboard</strong><br><br>
+      <a href="docs/analytics.png"><img width="100%" src="docs/analytics.png" alt="Bar chart and table comparing the three trained models"></a>
+    </td>
+  </tr>
+</table>
+
+<h2 align="center">Key features</h2>
+
+| What you want to do | How LeafSense helps |
 | --- | --- |
-| Scan | Upload a JPEG or PNG, or use a camera. Review the preview, ranked matches, full score distribution and inference time. Compare the original, heatmap and adjustable overlay. |
-| Library | Search all 15 classes by crop or health status. Find typical symptoms, possible causes and general care guidance. |
-| Analytics | Compare model metrics, accuracy and loss curves, confusion matrices and dataset splits from the executed notebook. |
-| History | Revisit results in the current session, download standalone HTML reports, print to PDF or clear history. |
-| About | Review the dataset, model architecture, deployment and project limitations. |
+| Check a leaf | Upload a JPEG or PNG, or use the camera. Preview the photo before running the scan. |
+| Identify an unknown crop | **Auto Detect** compares all 15 classes. If you already know the crop, filter the ranking to it. The original scores stay intact and a warning flags a different overall winner. |
+| Compare possible matches | See the top matches, a confidence gauge, processing time and all 15 scores. A warning flags scores below 70%. |
+| Inspect the evidence | Compare the photo with the Grad-CAM heatmap and adjust the overlay's opacity. |
+| Decide what to check next | Search the library by crop, condition or health status. Read about common symptoms, possible causes, prevention and general care. |
+| Explore the experiments | Compare three models, training curves, class errors and image counts in the analytics dashboard. |
+| Keep a record | Revisit or clear session history. Download an HTML report that opens offline and can be printed to PDF. |
 
-**Auto Detect** is the default. It selects the largest of the 15 original model outputs. The optional crop controls limit the ranking to tomato (10 classes), potato (3) or bell pepper (2), including each healthy class. They preserve the original scores and flag a disagreement with the overall winner. The explanation, guidance, history and report follow the selected result.
+<h2 align="center">How it works</h2>
 
-## Run locally
+```mermaid
+flowchart LR
+    A("Upload<br/>leaf photo") --> B("Prepare<br/>image")
+    B --> C("ResNet50<br/>model")
+    C --> D("Predict crop<br/>and condition")
+    D --> E("Show<br/>confidence")
+    E --> F("Grad-CAM<br/>heatmap")
+    F --> G("Suggest<br/>next steps")
+    classDef input fill:#DCFCE7,stroke:#168057,color:#103F32,stroke-width:2px
+    classDef model fill:#103F32,stroke:#30A579,color:#FFFFFF,stroke-width:2px
+    classDef result fill:#CCF5EF,stroke:#0F8976,color:#083E36,stroke-width:2px
+    classDef guide fill:#E7F9BC,stroke:#75A824,color:#203B11,stroke-width:2px
+    class A,B input
+    class C model
+    class D,E result
+    class F,G guide
+    linkStyle default stroke:#41A77B,stroke-width:2px
+```
 
-Use 64-bit Python 3.13 and Git. The trained model is included in the repository. The app runs on CPU without API keys, a separate dataset download or training.
+The model gives each crop and condition pair a score. In Auto Detect, the highest score determines the result. The app then explains that result and retrieves the matching care notes from its library.
 
-~~~sh
-git clone https://github.com/siddhartha1240/LeafSense-AI.git
-cd LeafSense-AI
-~~~
+<h2 align="center">Supported plants and diseases</h2>
 
-**Windows PowerShell**
+| Plant | Diseases and pests | Healthy class | Total |
+| --- | --- | --- | ---: |
+| **Tomato** | Bacterial spot, early blight, late blight, leaf mold, Septoria leaf spot, two-spotted spider mite, target spot, yellow leaf curl virus, mosaic virus | Healthy tomato | 10 |
+| **Potato** | Early blight, late blight | Healthy potato | 3 |
+| **Bell pepper** | Bacterial spot | Healthy bell pepper | 2 |
 
-~~~powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-~~~
+A *class* is one possible answer. Potato late blight and tomato late blight count separately. The [class file](class_names.json) preserves the exact order of the model's 15 answers.
 
-**Linux**
+<p align="center"><img src="docs/divider.svg" alt="" width="90%"></p>
 
-~~~bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py
-~~~
+<h2 align="center">Dataset and preprocessing</h2>
 
-Open [localhost:8501](http://localhost:8501). The first scan loads TensorFlow and the model. Camera capture requires browser permission and localhost or HTTPS.
+The [training notebook](plant_disease_detection.ipynb) uses the [PlantVillage subset shared by emmarex on Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). It removed **14 exact duplicates** from **20,638 images**, leaving **20,624 unique images**. The split kept roughly the same class proportions in each group.
 
-Use one well-lit, fully visible leaf. The app accepts still JPEG and PNG files up to 10 MiB, with at least 32 pixels on each side and up to 16 megapixels. The server processes uploads in memory. The app keeps scan history in the current Streamlit session and does not save uploaded photos to disk. Downloaded reports remain on your device.
+| Group | Images | Share | Purpose |
+| --- | ---: | ---: | --- |
+| Training | 12,374 | ≈ 60% | Learn patterns from examples |
+| Validation | 4,125 | ≈ 20% | Compare models and select the best one |
+| Test | 4,125 | ≈ 20% | Measure performance on reserved images |
 
-## Evaluation
+- **Resize and scale.** TensorFlow reads three color channels (RGB), resizes each photo to 224 × 224 pixels and divides the pixel values by 255 once.
+- **Vary training examples.** Random flips, rotations, zoom and brightness changes let the model see variations of a leaf during training. Scans skip these changes.
+- **Prepare for ResNet50.** The saved model restores the pixel scale, reverses RGB to BGR and subtracts the average channel values used in pretraining. The app does this automatically.
 
-The [executed notebook](plant_disease_detection.ipynb) compared three models on the [PlantVillage subset published by emmarex](https://www.kaggle.com/datasets/emmarex/plantdisease). Removing 14 exact RGB duplicates left **20,624** images from 20,638 files. Stratified splits with seed 42 assigned 12,374 images to training, 4,125 to validation and 4,125 to testing.
+<h2 align="center">Deep learning models</h2>
 
-ResNet50 had the highest validation accuracy and was selected for deployment. Precision, recall and F1 are macro averages on the test split. Each correct prediction requires both the crop and the condition to match.
+| Model | How it learns |
+| --- | --- |
+| **Baseline CNN** | A convolutional neural network learns small patterns such as edges and spots, then combines them into larger shapes. This model started from scratch. |
+| **EfficientNetB0** | A compact network reuses features it learned from a large image collection called ImageNet. |
+| **ResNet50** | Connections between earlier and later layers help a deep network keep useful information as it learns more complex patterns. |
+
+Both pretrained models used **transfer learning**. The notebook first taught a new output layer to recognize leaf classes, then adjusted some of the later layers to fit the plant images.
+
+<h2 align="center">Model performance</h2>
+
+**ResNet50 was selected because it had the highest validation accuracy, 93.89%.** A correct answer requires both the crop and condition to match. The test set was reserved for evaluation.
 
 | Model | Validation accuracy | Test accuracy | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -61,54 +163,182 @@ ResNet50 had the highest validation accuracy and was selected for deployment. Pr
 | EfficientNetB0 | 93.36% | 92.51% | 92.75% | 92.21% | 92.20% |
 | Baseline CNN | 74.16% | 74.38% | 76.85% | 68.35% | 68.57% |
 
-A replay with the shipped model matched all 225 entries of the notebook's ResNet50 confusion matrix, with **3,839 of 4,125** exact predictions. The split was reconstructed from the source data because the original file manifests were unavailable.
+**Precision** measures how often a predicted class was right. **Recall** measures how many actual examples of that class the model found. **F1** balances the two. The notebook averages each metric across the 15 classes, giving every class equal weight.
 
-[Per-image replay](audit/heldout_scores.csv) · [Notebook confusion matrix](audit/notebook_confusion.csv) · [Class indices and recall](audit/TECHNICAL_REPORT.md#class-index-and-test-recall)
+<details>
+<summary><strong>How the saved model was checked</strong></summary>
 
-## Field limitations
+The original lists of test filenames were unavailable, so the audit reconstructed the split using the same data cleaning and random seed. The included model got **3,839 of 4,125** predictions right and reproduced every count in the notebook's confusion matrix, which records each actual class against each predicted class.
 
-**The 93.07% result applies to the PlantVillage test split.** Real photographs can differ in lighting, background, scale and visible leaf shape. Tomato accounts for 15,997 of the 20,624 images. Potato accounts for 2,152, including only 31 healthy potato test images.
+[Per-image scores](audit/heldout_scores.csv) · [Confusion matrix](audit/notebook_confusion.csv) · [Class-by-class results](audit/TECHNICAL_REPORT.md#class-index-and-test-recall)
 
-In a small challenge using 34 externally sourced photographs, Auto Detect identified the crop in 23 cases. Of 17 images with both crop and condition labels, 7 matched exactly. On 11 potato images it recognized potato 5 times and got the full label right 3 times. It called 6 potatoes tomato. These deliberately selected cases expose failure modes. Their source captions and annotations do not establish population-wide accuracy.
+</details>
 
-- The classifier always selects a known pair, even for unsupported crops or unrelated images. A potato with late blight can receive a high tomato late blight score.
-- Scores are uncalibrated. The 70% warning is a display heuristic. High scores can be wrong.
-- Grad-CAM highlights regions associated with a score, including background features. It cannot establish the cause of a symptom.
-- Confirm crop identity and consult a local agricultural specialist before treatment decisions.
+<h2 align="center">Explainable AI</h2>
 
-See the [technical report](audit/TECHNICAL_REPORT.md) and [source-linked field results](audit/field_scores.csv) for individual scores, label quality, pipeline checks and a proposed field validation strategy. The [earlier decoder audit](INFERENCE_AUDIT.md) documents the JPEG preprocessing correction.
+**Grad-CAM** creates a heatmap of the image regions that contributed most to a prediction. In the [bell pepper example](docs/grad-cam.png), compare the warm area on the lower left of the heatmap with the spots on the original leaf.
 
-## How inference works
+Move the opacity slider to check whether the highlighted areas line up with visible damage. The map is approximate and can highlight the background. It cannot pinpoint individual lesions. If the model produces no usable map, the app says so.
 
-1. `engine.py` validates the file with Pillow. TensorFlow decodes the original bytes into three RGB channels, resizes bilinearly to 224 × 224 and divides by 255 once. EXIF orientation is applied to the display copies.
-2. `deployment_model.keras` restores the 0–255 scale, reverses channels to BGR and subtracts channel means inside the model. Applying additional ResNet preprocessing would change the input.
-3. `crops.py` ranks the 15 softmax outputs using the exact order in [class_names.json](class_names.json). Grad-CAM uses the selected score and `cam_features`. The app omits the map if it cannot produce a valid explanation.
-4. `app.py` handles navigation, caching and session state. `art.py`, `style.css` and `.streamlit/config.toml` define the interface. `guide.py` supplies the care notes and report template.
+<p align="center"><img src="docs/divider.svg" alt="" width="90%"></p>
 
-**Keep the executed notebook in the repository.** `evidence.py` reads its saved outputs as JSON for metrics, charts and the PlantVillage example montage. Running the app never executes training cells. General disease references include [UC IPM](https://ipm.ucanr.edu/agriculture/tomato/) and [University of Minnesota Extension](https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato).
+<h2 align="center">Technology stack</h2>
 
-## Test the application
+<h3 align="center">Machine learning and imaging</h3>
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white">
+  <img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&amp;logo=tensorflow&amp;logoColor=white">
+  <img alt="Keras" src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&amp;logo=keras&amp;logoColor=white">
+  <img alt="ResNet50" src="https://img.shields.io/badge/ResNet50-0B6648?style=for-the-badge">
+  <img alt="Pillow" src="docs/pillow.svg">
+</p>
 
-Run the following with the virtual environment active. On Windows you can also use `.\.venv\Scripts\python.exe` in place of `python`.
+Python runs the app. TensorFlow and Keras load ResNet50, score the image and compute Grad-CAM. Pillow validates photos and prepares the preview and overlay.
 
-~~~sh
-python -m pip check
-python -m unittest test_local -v
-~~~
+<h3 align="center">Data analysis and evaluation</h3>
+<p align="center">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&amp;logo=numpy&amp;logoColor=white">
+  <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&amp;logo=pandas&amp;logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=151515">
+  <img alt="Matplotlib" src="docs/matplotlib.svg">
+  <img alt="Kaggle" src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&amp;logo=kaggle&amp;logoColor=092446">
+</p>
 
-The tests use the included notebook montage and saved model to exercise JPEG and PNG inference, invalid inputs, all four crop settings, class ordering, Grad-CAM and reports. The optional [offline audit script](audit_inference.py) supports a full replay with separately obtained data. [Reproduction instructions](audit/TECHNICAL_REPORT.md#7-limits-and-reproduction) cover its additional inputs. Raw datasets and private photographs are excluded from Git.
+Kaggle hosts the dataset. NumPy and pandas organize the data, scikit-learn creates the splits and calculates metrics, and Matplotlib draws the notebook figures.
 
-## Deploy to Streamlit Community Cloud
+<h3 align="center">Interface and reports</h3>
+<p align="center">
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white">
+  <img alt="Plotly" src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&amp;logo=plotly&amp;logoColor=white">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=151515">
+</p>
 
-1. Sign in to [Community Cloud](https://share.streamlit.io/) with access to the GitHub repository. Select **Create app**, then choose an existing app.
-2. Enter `siddhartha1240/LeafSense-AI`, branch `main` and entry point `app.py`.
-3. In **Advanced settings**, select **Python 3.13**. No secrets are required.
-4. Select **Deploy**. Review the build logs, then verify a scan, the overlay and a downloaded report. TensorFlow startup and memory use depend on the host.
+Streamlit handles uploads, navigation and session history. Plotly provides interactive charts. HTML and CSS style the pages and reports. A small JavaScript action opens the print dialog in the [audit report](audit/report.html).
 
-[requirements.txt](requirements.txt) defines the runtime dependencies. The Starlette pin preserves compatibility with Streamlit's media handling. See Streamlit's [dependency guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) and [deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+<h3 align="center">Development tools</h3>
+<p align="center">
+  <img alt="Jupyter Notebook" src="https://img.shields.io/badge/Jupyter%20Notebook-F37626?style=for-the-badge&amp;logo=jupyter&amp;logoColor=white">
+  <img alt="Google Colab" src="https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&amp;logo=googlecolab&amp;logoColor=191919">
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white">
+</p>
 
----
+The Jupyter notebook records the experiments run in Google Colab. Git tracks revisions and GitHub hosts the code, model and evaluation evidence.
 
-**Project** · Automated Plant Disease Detection Using Deep Learning and Cloud Deployment.
+<h2 align="center">Project structure</h2>
 
-**Developer** · P Siddhartha
+```text
+LeafSense-AI/
+├── app.py                         Streamlit entry point and pages
+├── engine.py                      Image processing, prediction and Grad-CAM
+├── crops.py                       Class mapping, rankings and warnings
+├── guide.py                       Care notes and downloadable reports
+├── evidence.py                    Reads saved notebook outputs
+├── art.py                         Botanical graphics and logo
+├── style.css                      Website layout and colors
+├── .streamlit/config.toml         Theme and upload settings
+├── deployment_model.keras         Trained ResNet50 model
+├── class_names.json               Ordered prediction labels
+├── plant_disease_detection.ipynb  Executed training and evaluation notebook
+├── requirements.txt               App dependencies
+├── test_local.py                  Automated tests
+├── audit_inference.py             Offline evaluation tools
+├── audit/                         Technical report and prediction tables
+└── docs/                          README artwork and screenshots
+```
+
+Keep the executed notebook in place. The app reads its saved charts, measurements and sample photos without running the training cells.
+
+<p align="center"><img src="docs/divider.svg" alt="" width="90%"></p>
+
+<h2 align="center">Installation and usage</h2>
+
+You need **Git** and **64-bit Python 3.13**. The trained model is included. You can run it on a CPU without downloading the dataset, training a model or signing up for an API key.
+
+**1. Download the repository**
+
+```sh
+git clone https://github.com/siddhartha1240/LeafSense-AI.git
+cd LeafSense-AI
+```
+
+**2. Create an isolated Python environment, install the packages and start the app**
+
+Choose the commands for your computer.
+
+**Windows PowerShell**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+**Linux**
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py
+```
+
+**3. Try a scan**
+
+Open [localhost:8501](http://localhost:8501), choose **Scan Your Plant** and leave **Auto Detect** selected. Upload a clear photo of one whole leaf, then choose **Analyse leaf**. The first scan takes longer while the model loads.
+
+- Use a still JPEG or PNG up to 10 MiB, at least 32 pixels per side and at most 16 megapixels.
+- Camera capture needs browser permission and either localhost or HTTPS.
+- The app processes photos in memory. Download any reports you want to keep before refreshing or clearing the session.
+
+<details>
+<summary><strong>Run the automated tests</strong></summary>
+
+Use the Python executable from the environment you just created. On Windows, run the following commands.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest test_local -v
+```
+
+On Linux, replace the executable with `.venv/bin/python`. The tests cover the notebook and class order, invalid inputs, JPEG and PNG scans, all four crop settings, heatmaps and reports. The [offline audit](audit/TECHNICAL_REPORT.md#7-limits-and-reproduction) explains how to repeat the larger evaluation.
+
+</details>
+
+<h2 align="center">Live deployment</h2>
+
+**Local demo available.** A public Streamlit URL has not been verified. Use the [local setup](#installation-and-usage) to try the app.
+
+To deploy your own copy on [Streamlit Community Cloud](https://share.streamlit.io/), select **Create app** and choose the GitHub repository you have access to. Set the branch to `main`, the entry point to `app.py` and Python to **3.13** in Advanced settings. Select **Deploy** and check the first scan after startup. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+<h2 align="center">Limitations and future improvements</h2>
+
+**The 93.07% test result applies to PlantVillage.** A real garden introduces different backgrounds, lighting and camera angles. Tomato accounts for 15,997 of the 20,624 images, compared with 2,152 potato and 2,475 bell pepper images.
+
+| Small external photo check | Correct |
+| --- | ---: |
+| Crop identified across all photos | 23 of 34 |
+| Crop and condition matched where both labels were available | 7 of 17 |
+| Potato identified in the potato subset | 5 of 11 |
+
+Six potato photos were classified as tomato. These deliberately selected examples reveal failure modes. They are too few to estimate farm-wide performance. See the [source-linked predictions](audit/field_scores.csv) and [full technical audit](audit/TECHNICAL_REPORT.md).
+
+The classifier always returns a known class, even for unrelated photos. Its confidence score can be high when the prediction is wrong. The 70% warning is a rule of thumb. Confirm the result with a local agricultural specialist before making treatment decisions.
+
+**Next steps** include collecting expert-labeled field photos, testing on farms excluded from training, comparing more balanced training sets and evaluating when the app should decline to make a prediction.
+
+<p align="center"><img src="docs/divider.svg" alt="" width="90%"></p>
+
+<h2 align="center">Developer</h2>
+
+<p align="center">
+  <strong>P Siddhartha</strong><br>
+  <a href="https://github.com/siddhartha1240">@siddhartha1240 on GitHub</a>
+</p>
+
+<p align="center">
+  <em>Automated Plant Disease Detection Using Deep Learning and Cloud Deployment</em>
+</p>
+
+<p align="center"><a href="#project-overview">Back to overview ↑</a></p>
