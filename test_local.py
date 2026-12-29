@@ -2,10 +2,11 @@
 import io
 import json
 import unittest
+from unittest.mock import patch
 import numpy as np
 from PIL import Image
 from evidence import results, LABELS, ROOT
-from engine import decode, load, analyse, model_input, preview
+from engine import InvalidImageError, decode, load, analyse, model_input, preview
 from crops import AUTO, OPTIONS, DISPLAY, INDICES, NAMES, mismatch_warning, percentage, ranked_indices
 from guide import GUIDE, report
 
@@ -18,8 +19,34 @@ class Checks(unittest.TestCase):
         cls.sample = grid.crop((10,26,277,292)).convert('RGB')
 
     def test_invalid(self):
-        with self.assertRaises(OSError):
-            decode(b'bad')
+        for data in (b'', b'bad', b'x' * (10 * 1024**2 + 1)):
+            with self.subTest(size=len(data)), self.assertRaises(InvalidImageError):
+                decode(data)
+        for fmt in ('JPEG', 'PNG', 'GIF'):
+            buf = io.BytesIO()
+            self.sample.save(buf, fmt)
+            data = buf.getvalue()
+            with self.subTest(fmt=fmt), self.assertRaises(InvalidImageError):
+                decode(data if fmt == 'GIF' else data[:len(data)//2])
+
+    def test_image_limits(self):
+        buf = io.BytesIO()
+        self.sample.resize((31, 100)).save(buf, 'PNG')
+        with self.assertRaisesRegex(InvalidImageError, '32 pixels'):
+            decode(buf.getvalue())
+        buf = io.BytesIO()
+        self.sample.save(buf, 'PNG', save_all=True, append_images=[self.sample.rotate(90)])
+        with self.assertRaisesRegex(InvalidImageError, 'still'):
+            decode(buf.getvalue())
+
+    def test_backend_error_is_distinct_from_a_bad_upload(self):
+        buf = io.BytesIO()
+        self.sample.save(buf, 'JPEG')
+        with patch.dict('sys.modules', {'tensorflow': None}):
+            with self.assertRaises(ModuleNotFoundError):
+                decode(buf.getvalue())
+            with self.assertRaises(InvalidImageError):
+                decode(b'bad')
 
     def test_notebook_contract(self):
         import tensorflow as tf

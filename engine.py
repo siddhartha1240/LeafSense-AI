@@ -1,5 +1,6 @@
 import io
 import os
+import struct
 
 # Avoid slow oneDNN convolution paths observed on the Windows demo host.
 if os.name == "nt":
@@ -17,22 +18,43 @@ from evidence import ROOT, LABELS
 from crops import AUTO, ranked_indices
 
 
+class InvalidImageError(ValueError):
+    """A file problem the user can fix by choosing a different image."""
+
+
+def _validate_upload(data):
+    if not data:
+        raise InvalidImageError("This file is empty. Choose a JPEG or PNG photo.")
+    if len(data) > 10*1024**2:
+        raise InvalidImageError("Choose an image up to 10 MB.")
+    try:
+        with Image.open(io.BytesIO(data), formats=['JPEG', 'PNG']) as im:
+            if im.width*im.height > 16000000 or min(im.size) < 32:
+                raise InvalidImageError("Use a photo at least 32 pixels per side and up to 16 megapixels.")
+            if getattr(im, 'is_animated', False):
+                raise InvalidImageError("Choose a still JPEG or PNG. Animated images are unsupported.")
+            orientation = im.getexif().get(274, 1)
+        # verify() needs a fresh PNG reader after EXIF access.
+        with Image.open(io.BytesIO(data), formats=['JPEG', 'PNG']) as im:
+            im.verify()
+    except InvalidImageError:
+        raise
+    except Image.DecompressionBombError as exc:
+        raise InvalidImageError("Choose a smaller photo, up to 16 megapixels.") from exc
+    except (OSError, ValueError, SyntaxError, EOFError, struct.error) as exc:
+        raise InvalidImageError("Choose a readable JPEG or PNG. The file may be damaged or in another format.") from exc
+    return orientation
+
+
 def decode(data):
     """Validate with Pillow, then decode the original bytes exactly as in cell 16."""
-    if len(data) > 10*1024**2:
-        raise ValueError("Choose an image under 10 MB.")
-    with Image.open(io.BytesIO(data), formats=['JPEG', 'PNG']) as im:
-        if im.width*im.height > 16000000 or min(im.size) < 32 or getattr(im, 'is_animated', False):
-            raise ValueError("Use a still photo at least 32 pixels per side and up to 16 megapixels.")
-        orientation = im.getexif().get(274, 1)
-    # verify() needs a fresh PNG reader after EXIF access.
-    with Image.open(io.BytesIO(data), formats=['JPEG', 'PNG']) as im:
-        im.verify()
+    orientation = _validate_upload(data)
+    # Keep runtime initialization outside the file-validation error handler.
     import tensorflow as tf
     try:
         rgb = tf.io.decode_image(data, channels=3, expand_animations=False)
     except tf.errors.InvalidArgumentError as exc:
-        raise ValueError('Could not decode JPEG or PNG') from exc
+        raise InvalidImageError("Choose a readable JPEG or PNG. Try exporting the photo again.") from exc
     image = Image.fromarray(rgb.numpy())
     # Keep native pixel order for inference. Rotate the preview and CAM together.
     if orientation in range(2, 9):

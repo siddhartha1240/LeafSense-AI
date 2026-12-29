@@ -5,7 +5,7 @@ import streamlit as st
 from PIL import Image
 from art import LOGO, botanical, illustration
 from evidence import results, MODELS, ROOT, LABELS
-from engine import decode, load, analyse, preview
+from engine import InvalidImageError, decode, load, analyse, preview
 from crops import (AUTO, OPTIONS, INDICES, CROPS, NAMES, DISPLAY, mismatch_warning,
                    percentage, ranked_indices, selection_text, uncertain_crop, shared_condition_note)
 from guide import GUIDE, FIELDS, report
@@ -166,10 +166,16 @@ def scan():
         return
     try:
         image = decode(file.getvalue())
-    except (ValueError,OSError,SyntaxError,Image.DecompressionBombError):
-        st.error("Choose a readable still JPEG or PNG, up to 10 MB and 16 megapixels, at least 32 pixels on each side.")
+        image_preview = preview(image)
+    except InvalidImageError as exc:
+        state.pop('active', None)
+        st.error(str(exc))
         return
-    image_preview = preview(image)
+    except Exception:
+        state.pop('active', None)
+        logging.exception("Image processing failed before inference")
+        st.error("The scanner is temporarily unavailable. Please try again in a moment.")
+        return
     with b:
         photo(image_preview,caption='Leaf preview',width='stretch')
     # A changed crop or file must never inherit the previous scan's explanation.
